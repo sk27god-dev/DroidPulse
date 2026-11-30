@@ -1,0 +1,6 @@
+{
+  "name": "DroidPulse",
+  "description": "Honest, data-first Android system telemetry, battery/thermal health monitor, permission auditor, and offline package malware scanner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

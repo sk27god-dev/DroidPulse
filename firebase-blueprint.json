@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated DroidPulse user profile scoped to a Google UID. Clients must submit FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address from Google Sign-In (owner-only PII)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on profile creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "SyncedPreferences": {
+      "title": "SyncedPreferences",
+      "description": "Cross-device DroidPulse appearance and telemetry preferences. Clients must submit FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "darkThemeEnabled": {
+          "type": "boolean",
+          "description": "Whether Botanical Forest Dark mode is enabled."
+        },
+        "dynamicColorEnabled": {
+          "type": "boolean",
+          "description": "Whether Material 3 dynamic wallpaper color is enabled."
+        },
+        "backgroundMonitorEnabled": {
+          "type": "boolean",
+          "description": "Whether background telemetry monitoring is enabled."
+        },
+        "dataSaverEnabled": {
+          "type": "boolean",
+          "description": "Whether Data Saver polling throttling is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on initial creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on updates via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "darkThemeEnabled",
+        "dynamicColorEnabled",
+        "backgroundMonitorEnabled",
+        "dataSaverEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonitoredDevice": {
+      "title": "MonitoredDevice",
+      "description": "Registered Android device profile synced under a user's account. Clients must submit FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Human-readable manufacturer and model name."
+        },
+        "manufacturer": {
+          "type": "string",
+          "description": "Android hardware manufacturer."
+        },
+        "androidVersion": {
+          "type": "string",
+          "description": "Android OS release version string."
+        },
+        "sdkInt": {
+          "type": "integer",
+          "description": "Android API level integer."
+        },
+        "totalRamMb": {
+          "type": "integer",
+          "description": "Total physical memory in megabytes."
+        },
+        "totalStorageGb": {
+          "type": "integer",
+          "description": "Total internal storage in gigabytes."
+        },
+        "lastHealthStatus": {
+          "type": "string",
+          "enum": ["OPTIMAL", "WARM", "ELEVATED", "CRITICAL"],
+          "description": "Most recent device health posture."
+        },
+        "lastCpuPercent": {
+          "type": "number",
+          "description": "Latest CPU utilization percentage (0..100)."
+        },
+        "lastRamPercent": {
+          "type": "number",
+          "description": "Latest RAM utilization percentage (0..100)."
+        },
+        "lastBatteryTempC": {
+          "type": "number",
+          "description": "Optional latest battery temperature in Celsius."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on device registration via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on each sync via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "deviceName",
+        "manufacturer",
+        "androidVersion",
+        "sdkInt",
+        "totalRamMb",
+        "totalStorageGb",
+        "lastHealthStatus",
+        "lastCpuPercent",
+        "lastRamPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudPermissionAudit": {
+      "title": "CloudPermissionAudit",
+      "description": "Timestamped summary of a Dangerous Permission Audit run on a monitored device. Clients must submit FieldValue.serverTimestamp() for createdAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Identifier of the audited Android device."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Display name of the audited Android device."
+        },
+        "totalInstalledApps": {
+          "type": "integer",
+          "description": "Total installed packages inspected."
+        },
+        "appsWithDangerousCount": {
+          "type": "integer",
+          "description": "Count of packages requesting Dangerous permissions."
+        },
+        "totalGrantedDangerous": {
+          "type": "integer",
+          "description": "Total granted Dangerous permissions across scanned apps."
+        },
+        "criticalCount": {
+          "type": "integer",
+          "description": "Count of Critical access risk apps."
+        },
+        "highCount": {
+          "type": "integer",
+          "description": "Count of High access risk apps."
+        },
+        "moderateCount": {
+          "type": "integer",
+          "description": "Count of Moderate access risk apps."
+        },
+        "lowCount": {
+          "type": "integer",
+          "description": "Count of Low access risk apps."
+        },
+        "topFlaggedApps": {
+          "type": "array",
+          "description": "Bounded list (max 10) of top high-risk app summary strings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when audit summary was uploaded via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "deviceId",
+        "deviceName",
+        "totalInstalledApps",
+        "appsWithDangerousCount",
+        "totalGrantedDangerous",
+        "criticalCount",
+        "highCount",
+        "moderateCount",
+        "lowCount",
+        "topFlaggedApps",
+        "createdAt"
+      ]
+    },
+    "CloudSecurityLog": {
+      "title": "CloudSecurityLog",
+      "description": "Synced malware scan, APK inspection, or permission audit event log. Clients must submit FieldValue.serverTimestamp() for createdAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Identifier of the device that recorded the log."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Display name of the device that recorded the log."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short event headline."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Detailed security finding summary."
+        },
+        "statusBadge": {
+          "type": "string",
+          "enum": ["CLEAN", "CRITICAL", "WARNING", "UPDATED", "INFO"],
+          "description": "Security log status badge."
+        },
+        "packageTag": {
+          "type": "string",
+          "description": "Optional related package name or scan tag."
+        },
+        "threatsFound": {
+          "type": "integer",
+          "description": "Number of threats or alerts recorded."
+        },
+        "packagesScanned": {
+          "type": "integer",
+          "description": "Total packages scanned during this event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when log was recorded via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "deviceId",
+        "deviceName",
+        "title",
+        "detail",
+        "statusBadge",
+        "threatsFound",
+        "packagesScanned",
+        "createdAt"
+      ]
+    },
+    "CloudTelemetrySnapshot": {
+      "title": "CloudTelemetrySnapshot",
+      "description": "Synced hardware health snapshot for cross-device history. Clients must submit FieldValue.serverTimestamp() for createdAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Identifier of the source device."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Display name of the source device."
+        },
+        "cpuPercent": {
+          "type": "number",
+          "description": "CPU load percentage (0..100)."
+        },
+        "ramUsedPercent": {
+          "type": "number",
+          "description": "RAM utilization percentage (0..100)."
+        },
+        "storageUsedPercent": {
+          "type": "number",
+          "description": "Storage utilization percentage (0..100)."
+        },
+        "batteryLevel": {
+          "type": "integer",
+          "description": "Battery percentage (0..100)."
+        },
+        "batteryTempC": {
+          "type": "number",
+          "description": "Optional battery temperature in Celsius."
+        },
+        "healthStatus": {
+          "type": "string",
+          "enum": ["OPTIMAL", "WARM", "ELEVATED", "CRITICAL"],
+          "description": "Computed device health classification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when telemetry snapshot was uploaded via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "deviceId",
+        "deviceName",
+        "cpuPercent",
+        "ramUsedPercent",
+        "storageUsedPercent",
+        "batteryLevel",
+        "healthStatus",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only DroidPulse user account profile document."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/SyncedPreferences" },
+      "description": "Owner-only synced app preferences document (doc ID: settings)."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/MonitoredDevice" },
+      "description": "Owner-only registered Android device profiles synced across installs."
+    },
+    "/users/{userId}/permissionAudits/{auditId}": {
+      "schema": { "$ref": "#/entities/CloudPermissionAudit" },
+      "description": "Owner-only archived Dangerous Permission Audit risk summaries."
+    },
+    "/users/{userId}/securityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CloudSecurityLog" },
+      "description": "Owner-only synced malware scan and APK inspection log entries."
+    },
+    "/users/{userId}/telemetrySnapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/CloudTelemetrySnapshot" },
+      "description": "Owner-only synced hardware telemetry health snapshots."
+    }
+  }
+}

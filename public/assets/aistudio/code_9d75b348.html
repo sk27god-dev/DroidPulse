@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-container": "#a26800", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#9bd854", "on-surface": "#171d16", "surface-dim": "#d5dcd1", "outline": "#727a67", "on-secondary-container": "#143e88", "secondary-fixed-dim": "#b0c6ff", "on-error-container": "#93000a", "on-secondary-fixed": "#001945", "on-tertiary-container": "#fffbff", "on-primary-container": "#f9ffea", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#2e4f00", "on-secondary-fixed-variant": "#1c438d", "surface-container-high": "#e3eadf", "on-primary-fixed": "#0f2000", "tertiary": "#815200", "surface-variant": "#dee5d9", "surface-container-highest": "#dee5d9", "surface": "#f5fcef", "on-tertiary-fixed": "#2a1800", "inverse-primary": "#9bd854", "tertiary-fixed": "#ffddb6", "primary": "#3d6700", "tertiary-fixed-dim": "#ffb95a", "background": "#f5fcef", "error-container": "#ffdad6", "surface-container-low": "#eff6ea", "secondary-fixed": "#d9e2ff", "outline-variant": "#c2c9b3", "primary-fixed": "#b6f56d", "on-surface-variant": "#424938", "on-error": "#ffffff", "on-primary": "#ffffff", "inverse-on-surface": "#ecf3e7", "on-background": "#171d16", "primary-container": "#4e8200", "inverse-surface": "#2b322a", "surface-tint": "#3f6900", "on-tertiary-fixed-variant": "#643f00", "surface-bright": "#f5fcef", "secondary": "#395ca7", "on-tertiary": "#ffffff", "secondary-container": "#8bacfd", "surface-container": "#e9f0e4" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "gutter": "1rem", "gutter-sm": "0.75rem", "gutter-lg": "1.25rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-md": "1rem", "margin": "1.25rem", "space-lg": "1.5rem" }, fontFamily: { "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-stat": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Bricolage Grotesque"], "headline-xl-mobile": ["Bricolage Grotesque"], "body-lg": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "34px", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "display-stat": ["48px", { "lineHeight": "52px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "46px", "fontWeight": "800" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f5fcef;color:#171d16;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,38,14,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="DroidGuard Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCGEsy4xO7G9n0vLnsufBceLKyOKdi-KMkSyDkNnM78qWalVntTN0e19XjrlX8r30X5SsqguzqN-QjcVHsvGPbOobUPnPTpuoG3R44Vh1DqWuSFPofG1tvsqNBx_Q1DJQuJx4H7P_iyoOq4qPiHeivwMM4820yN2-9sTjsiAN5bI5w-hE3CD1fhANAeTFllBdoWRFQ7ybvZqF5M5CcANt09DyLMarZ1Wm2GU-w730Ec"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">DroidGuard</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Processes</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Search" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors active:scale-95"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container relative transition-colors active:scale-95"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_0_#2e4f00] ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin-mobile pb-space-xl gap-space-md">
+<!-- Header Area -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tight">Processes</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        42 active background processes
+      </p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Search" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="Alerts" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface relative active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-tertiary"></span>
+</button>
+</div>
+</div>
+<!-- 1. Search Bar & Filter Pill -->
+<div class="flex items-center gap-space-sm">
+<div class="flex-1 flex items-center bg-surface-container-low rounded-full px-space-md h-12 shadow-sm transition-all focus-within:bg-surface-container-lowest">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
+<input class="w-full bg-transparent border-0 outline-none text-on-surface font-body-md text-body-md placeholder:text-outline" placeholder="Search active processes" type="text"/>
+</div>
+<button class="h-12 px-space-md rounded-full bg-surface-container flex items-center gap-1.5 text-on-surface active:scale-95 transition-transform shadow-sm">
+<span class="font-label-md text-label-md">All Apps</span>
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">2</span>
+</button>
+</div>
+<!-- 2. Filter Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+<button class="h-9 px-space-md rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-[0_3px_0_#2e4f00] active:translate-y-0.5 transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+      All Processes
+    </button>
+<button class="h-9 px-space-md rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95">
+      High CPU
+    </button>
+<button class="h-9 px-space-md rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95">
+      Background Tasks
+    </button>
+</div>
+<!-- 3. List Toolbar & Controls Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2">
+<label class="relative flex items-center cursor-pointer">
+<input class="peer sr-only" id="selectAllCheckbox" type="checkbox"/>
+<div class="w-5 h-5 rounded-lg bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[14px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+<span class="font-label-md text-label-md text-on-surface">42 processes active</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1 rounded-full text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Sort: CPU Usage</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Status summary tag bar -->
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low/70 px-3 py-1.5 rounded-xl">
+<span class="truncate">All States · User Apps · Foreground</span>
+<span class="material-symbols-outlined text-[14px]">tune</span>
+</div>
+<!-- Mini Search & Action Pills -->
+<div class="flex flex-col sm:flex-row gap-2 pt-1">
+<div class="flex-1 flex items-center bg-surface-container-low rounded-xl px-3 h-10">
+<span class="material-symbols-outlined text-outline text-[18px] mr-2">filter_alt</span>
+<input class="w-full bg-transparent border-0 outline-none text-on-surface font-body-sm text-body-sm placeholder:text-outline" placeholder="Search package name" type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex-1 sm:flex-none h-10 px-space-md rounded-full bg-error text-on-error font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_2px_0_#93000a] active:translate-y-0.5 transition-all">
+<span class="material-symbols-outlined text-[16px]">close</span>
+          Kill Selected
+        </button>
+<button class="flex-1 sm:flex-none h-10 px-space-md rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95 text-center">
+          Kill All Background
+        </button>
+</div>
+</div>
+</div>
+<!-- 4. Stat Tiles Group 1 (Separated by Divider, with Progress Bars) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="grid grid-cols-2 divide-x divide-surface-container-high">
+<!-- Tile 1 -->
+<div class="flex flex-col pr-space-md gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Processes</span>
+<span class="material-symbols-outlined text-primary text-[18px]">motion_photos_on</span>
+</div>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-on-surface leading-none">42</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">+3</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>vs baseline</span>
+<span>of 120 max</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 35%;"></div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant self-end mt-0.5">35% used</span>
+</div>
+<!-- Tile 2 -->
+<div class="flex flex-col pl-space-md gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tensor G3 Load</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">developer_board</span>
+</div>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-on-surface leading-none">34.2%</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">+5.1%</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>vs average</span>
+<span>of 100%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 34%;"></div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant self-end mt-0.5">34% active</span>
+</div>
+</div>
+</div>
+<!-- 5. Stat Tiles Group 2 (Separated by Divider, with Progress Bars) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="grid grid-cols-2 divide-x divide-surface-container-high">
+<!-- Tile 3 -->
+<div class="flex flex-col pr-space-md gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">RAM Allocated</span>
+<span class="material-symbols-outlined text-primary text-[18px]">memory</span>
+</div>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-on-surface leading-none">7.4<span class="text-headline-sm font-headline-sm ml-0.5">GB</span></span>
+<span class="font-label-sm text-label-sm text-error font-bold">+0.8G</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>vs last hour</span>
+<span>of 12GB</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 61%;"></div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant self-end mt-0.5">61% LPDDR5X</span>
+</div>
+<!-- Tile 4 -->
+<div class="flex flex-col pl-space-md gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Malware Status</span>
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+</div>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-primary leading-none">Clean</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">0 bugs</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[11px] mt-0.5">
+<span>last scan 10m ago</span>
+<span class="text-primary font-bold">Protected</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-label-sm text-[10px] text-primary self-end mt-0.5 font-bold">100% safe</span>
+</div>
+</div>
+</div>
+<!-- 6. Data Table Section -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm items-center">
+<div class="col-span-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">checklist</span>
+</div>
+<div class="col-span-5">PROCESS</div>
+<div class="col-span-2 text-center">STATUS</div>
+<div class="col-span-2 text-right">CPU</div>
+<div class="col-span-2 text-right">MEM</div>
+</div>
+<!-- Rows List -->
+<div class="flex flex-col divide-y divide-surface-container-low text-on-surface">
+<!-- Row 1 (Highlighted Resource Heavy, Checked) -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center bg-primary-container/10 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px]">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<div class="flex items-center gap-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.google.android.GoogleCamera</p>
+</div>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 4812 · foreground</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-[10px] font-bold">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm font-bold text-error">24.5%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">482 MB</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center hover:bg-surface-container-low/50 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.spotify.music</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 3190 · background audio</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-[10px]">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface">8.2%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">315 MB</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center hover:bg-surface-container-low/50 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.whatsapp</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 2204 · background sync</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-[10px]">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface">3.1%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">240 MB</div>
+</div>
+<!-- Row 4 (Highlighted High Load) -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center bg-tertiary-fixed/15 hover:bg-tertiary-fixed/20 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<div class="flex items-center gap-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.instagram.android</p>
+</div>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 5621 · cached worker</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-[10px] font-bold">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm font-bold text-tertiary">12.8%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">512 MB</div>
+</div>
+<!-- Row 5 (Highlighted Resource Heavy, Checked) -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center bg-primary-container/10 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px]">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.google.android.youtube</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 6102 · media decoder</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-[10px] font-bold">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm font-bold text-tertiary">15.4%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">680 MB</div>
+</div>
+<!-- Row 6 -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center hover:bg-surface-container-low/50 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.android.chrome</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 1945 · sandbox renderer</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-[10px]">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface">6.0%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">410 MB</div>
+</div>
+<!-- Row 7 -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center hover:bg-surface-container-low/50 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.google.android.gms</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 1042 · play services core</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-[10px]">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface">2.3%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">215 MB</div>
+</div>
+<!-- Row 8 (Idle / Muted) -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center opacity-85 hover:opacity-100 transition-opacity">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.slack.android</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 3810 · socket client</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">Idle</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface-variant">0.2%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface-variant">138 MB</div>
+</div>
+<!-- Row 9 (Idle / Muted) -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center opacity-85 hover:opacity-100 transition-opacity">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">com.google.android.apps.photos</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 4102 · sync worker</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px]">Idle</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface-variant">0.1%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface-variant">190 MB</div>
+</div>
+<!-- Row 10 -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-3 items-center hover:bg-surface-container-low/50 transition-colors">
+<div class="col-span-1 flex items-center justify-center">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-4 h-4 rounded bg-surface-container flex items-center justify-center peer-checked:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+<div class="col-span-5 min-w-0 pr-1">
+<p class="font-label-sm text-label-sm font-bold text-on-surface truncate">system_server</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant truncate">pid 1120 · core os daemon</p>
+</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-[10px]">Running</span>
+</div>
+<div class="col-span-2 text-right font-label-sm text-label-sm text-on-surface">4.8%</div>
+<div class="col-span-2 text-right font-body-sm text-body-sm text-on-surface">350 MB</div>
+</div>
+</div>
+<!-- Quick Pagination / Footnote -->
+<div class="p-3 bg-surface-container-low flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Showing 10 of 42 processes</span>
+<div class="flex items-center gap-1">
+<button class="w-7 h-7 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-xs active:scale-90">
+<span class="material-symbols-outlined text-[14px]">chevron_left</span>
+</button>
+<span class="px-1 text-on-surface font-bold">1</span>
+<button class="w-7 h-7 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-xs active:scale-90">
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive micro-state handling
+  const selectAll = document.getElementById('selectAllCheckbox');
+  if (selectAll) {
+    selectAll.addEventListener('change', (e) => {
+      const rowBoxes = document.querySelectorAll('.grid input[type="checkbox"]');
+      rowBoxes.forEach(box => {
+        box.checked = e.target.checked;
+      });
+    });
+  }
+
+  // Set active tab styling dynamically to Processes
+  document.querySelectorAll('nav a').forEach(tab => {
+    if (tab.getAttribute('data-path') === 'processes') {
+      tab.classList.add('text-primary', 'font-bold');
+      const iconWrap = tab.querySelector('div');
+      if (iconWrap) {
+        iconWrap.classList.add('bg-primary-container/20');
+      }
+    } else {
+      tab.classList.remove('text-primary', 'font-bold');
+    }
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(26,38,14,0.06)]" data-active-classes="text-primary font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="home" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">home</span></div><span class="font-label-sm text-label-sm">Home</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="status" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">speed</span></div><span class="font-label-sm text-label-sm">Status</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="memory" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">memory</span></div><span class="font-label-sm text-label-sm">Memory</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="network" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">wifi</span></div><span class="font-label-sm text-label-sm">Network</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] transition-transform active:scale-95 text-primary font-bold" data-path="processes" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">list_alt</span></div><span class="font-label-sm text-label-sm">Processes</span></a></div></nav></body></html>

@@ -1,0 +1,93 @@
+2. Architecture
+2.1 High‑Level Pattern
+Clean Architecture + MVVM with unidirectional data flow. For a system monitor, MVVM is sufficient (MVI adds overhead without complex state machines). Clean Architecture ensures the sysfs//proc data sources are swappable and testable.
+
+text
+┌─────────────────────────────────────────────┐
+│                 Presentation                │
+│  Compose UI ← ViewModel ← StateFlow         │
+│  (Dashboard, Health, Security, History)     │
+└──────────────────┬──────────────────────────┘
+                   │ UseCases
+┌──────────────────▼──────────────────────────┐
+│                   Domain                    │
+│  MonitorCpuUseCase, AuditPermissionsUseCase,│
+│  ScanPackagesUseCase, GetHealthUseCase      │
+│  (Pure Kotlin — no Android dependencies)    │
+└──────────────────┬──────────────────────────┘
+                   │ Repository Interfaces
+┌──────────────────▼──────────────────────────┐
+│                    Data                     │
+│  CpuRepositoryImpl   → ProcStatDataSource   │
+│  MemoryRepositoryImpl→ MemInfoDataSource    │
+│  StorageRepositoryImpl→ StatFs / StatsMgr   │
+│  NetworkRepositoryImpl→ TrafficStats        │
+│  SecurityRepositoryImpl→ PkgMgr + Room DB   │
+│  HealthRepositoryImpl → BatteryMgr + sysfs  │
+└─────────────────────────────────────────────┘
+2.2 Module Structure
+text
+app/                          # Single‑module (start here)
+├── data/
+│   ├── local/                # Room DB, DataStore
+│   ├── remote/               # Malware DB update (optional)
+│   ├── source/
+│   │   ├── proc/             # /proc/stat, /proc/meminfo parsers
+│   │   ├── sysfs/            # cpufreq, thermal zone readers
+│   │   ├── android/           # BatteryManager, TrafficStats, StatFs
+│   │   └── package/           # PackageManager wrappers
+│   └── repository/           # Impl + interfaces
+├── domain/
+│   ├── model/                # CpuSnapshot, MemorySnapshot, HealthReport
+│   ├── repository/           # Interfaces
+│   └── usecase/              # Monitor, Audit, Scan
+├── presentation/
+│   ├── dashboard/
+│   ├── health/
+│   ├── security/
+│   ├── history/
+│   └── common/               # Compose components, theme
+├── service/
+│   ├── MonitorService.kt     # Foreground service
+│   └── BootReceiver.kt
+└── di/                       # Hilt modules
+2.3 Background Monitoring Service
+Foreground Service with a persistent, low‑priority notification (“DroidPulse is monitoring system health”).
+
+Uses a Coroutine Flow that emits snapshots every 1–2 seconds.
+
+Persists snapshots to Room every 30 seconds via a WorkManager periodic job (15‑min minimum for battery).
+
+OEM survival strategy: Request REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, show OEM‑specific setup guide on first launch, and use a “sticky” notification.
+
+2.4 Data Sources & Fallbacks
+Metric	Primary Source	Fallback
+CPU overall	/proc/stat delta	UsageStatsManager (app CPU time)
+CPU per‑core freq	/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq	Hide if unreadable
+RAM	ActivityManager.MemoryInfo	/proc/meminfo
+Temperature	/sys/class/thermal/thermal_zone*/temp	BatteryManager temperature
+Network total	TrafficStats	—
+Per‑app storage	StorageStatsManager	Hide if permission denied
+Root detection	su binary paths, ro.boot.verifiedbootstate, Magisk package	—
+2.5 Security Scan Pipeline
+Installed app enumeration → PackageManager.getInstalledPackages(GET_SIGNATURES | GET_PERMISSIONS).
+
+Hash extraction → SHA‑256 of signing certificate.
+
+Local DB lookup → Room table of known malicious package names / certificate hashes (shipped pre‑populated, updated via WorkManager from a static JSON URL).
+
+Heuristic scoring → If app requests ≥3 of the “high‑risk permission set” and is not from a known‑good installer, flag for review.
+
+Result → SecurityReport with severity levels (Critical / Warning / Info).
+
+2.6 Tech Stack
+Layer	Choice
+Language	Kotlin 2.x
+UI	Jetpack Compose + Material 3
+Architecture	MVVM + Clean Architecture (single module initially)
+DI	Hilt
+Async	Coroutines + Flow
+Persistence	Room + DataStore
+Charts	Vico (Compose‑native) or MPAndroidChart
+Background	Foreground Service + WorkManager
+Testing	JUnit5, Turbine, MockK, Compose UI Test

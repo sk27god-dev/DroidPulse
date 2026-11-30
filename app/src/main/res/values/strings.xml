@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">DroidPulse</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_status">Status</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_network">Network</string>
+    <string name="nav_processes">Processes</string>
+    <string name="monitor_channel_name">System Telemetry</string>
+    <string name="monitor_channel_desc">Persistent low-priority notification while DroidPulse collects live hardware telemetry.</string>
+    <string name="monitor_notification_title">DroidPulse Active</string>
+    <string name="monitor_notification_text">DroidPulse is monitoring system health</string>
+    <string name="monitor_stop_action">Stop</string>
+
+    <!-- Permission Audit Module -->
+    <string name="audit_title">Permission Audit</string>
+    <string name="audit_subtitle_loading">Scanning installed packages for Dangerous permissions…</string>
+    <string name="audit_hero_title">Dangerous Permission Exposure</string>
+    <string name="audit_rescan">Rescan Permissions</string>
+    <string name="audit_scanning">Scanning…</string>
+    <string name="audit_search_placeholder">Search apps, packages, or permissions</string>
+    <string name="audit_tab_apps">Apps by Risk</string>
+    <string name="audit_tab_categories">Risk Categories</string>
+    <string name="audit_filter_system">Include System</string>
+    <string name="audit_filter_granted_only">Granted Only</string>
+    <string name="audit_empty_title">No Matching Apps</string>
+    <string name="audit_empty_body">No installed packages match the active access risk filter or search query.</string>
+    <string name="audit_inspect_package">Inspect Package</string>
+    <string name="audit_open_app_settings">Manage in Settings</string>
+    <string name="audit_badge_granted">Granted</string>
+    <string name="audit_badge_declared">Declared</string>
+    <string name="audit_badge_sideloaded">Sideloaded</string>
+    <string name="audit_badge_system">System</string>
+    <string name="audit_home_card_title">Permission Audit</string>
+    <string name="audit_home_card_subtitle">Scan installed apps for Dangerous runtime permissions &amp; access risk tiers</string>
+    <string name="audit_home_card_cta">Audit Now</string>
+    <string name="audit_back_cd">Navigate back</string>
+    <string name="audit_clear_search_cd">Clear search query</string>
+    <string name="audit_expand_cd">Toggle permission details</string>
+    <string name="audit_shield_cd">Permission audit risk shield</string>
+
+    <!-- Firebase Authentication Screen -->
+    <string name="auth_eyebrow">CLOUD TELEMETRY &amp; SECURITY</string>
+    <string name="auth_headline">Sign in to DroidPulse</string>
+    <string name="auth_subtitle">Connect your Google account to sync permission audits, security logs, hardware telemetry, and live risk rules across your Android devices.</string>
+    <string name="auth_cta_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in with Google…</string>
+    <string name="auth_checking_session">Checking saved Google session…</string>
+    <string name="auth_feature_sync_title">Multi-Device Cloud Sync</string>
+    <string name="auth_feature_sync_body">Keep audits, malware logs, telemetry snapshots, and settings synced in Firestore.</string>
+    <string name="auth_feature_config_title">Live Remote Config Policies</string>
+    <string name="auth_feature_config_body">Dynamic risk scoring thresholds, category weights, and polling rules updated live.</string>
+    <string name="auth_feature_privacy_title">Owner-Isolated Storage</string>
+    <string name="auth_feature_privacy_body">Zero-trust Firestore security rules keep your device diagnostics private to your account.</string>
+    <string name="auth_shield_cd">DroidPulse security emblem</string>
+    <string name="auth_dismiss_error">Dismiss</string>
+
+    <!-- Cloud Sync & Remote Config Hub -->
+    <string name="cloud_title">Cloud &amp; Config</string>
+    <string name="cloud_subtitle">Firestore multi-device sync &amp; live Firebase Remote Config</string>
+    <string name="cloud_back_cd">Navigate back</string>
+    <string name="cloud_sync_now">Sync Device Now</string>
+    <string name="cloud_syncing">Syncing to Firestore…</string>
+    <string name="cloud_sign_out">Sign Out</string>
+    <string name="cloud_refresh_config">Fetch Live Config</string>
+    <string name="cloud_refreshing_config">Fetching Remote Config…</string>
+    <string name="cloud_tab_devices">Devices</string>
+    <string name="cloud_tab_audits">Audits</string>
+    <string name="cloud_tab_security">Security</string>
+    <string name="cloud_tab_telemetry">Telemetry</string>
+    <string name="cloud_empty_devices">No synced devices yet. Tap Sync Device Now to register this device in Firestore.</string>
+    <string name="cloud_empty_audits">No cloud permission audits yet. Run a Permission Audit to sync a summary automatically.</string>
+    <string name="cloud_empty_security">No cloud security logs yet. Run a Malware Scan to mirror results to Firestore.</string>
+    <string name="cloud_empty_telemetry">No cloud telemetry snapshots yet. Tap Sync Device Now to capture one.</string>
+    <string name="cloud_delete_record_cd">Delete cloud record</string>
+    <string name="cloud_home_card_title">Cloud Sync &amp; Live Config</string>
+    <string name="cloud_home_card_subtitle">Multi-device Firestore history &amp; Firebase Remote Config policies</string>
+    <string name="cloud_home_card_cta">Open Cloud Hub</string>
+    <string name="cloud_feature_disabled_apk">APK File Inspector is currently paused by live Remote Config policy.</string>
+    <string name="cloud_feature_disabled_speed">Network Speed Test is currently paused by live Remote Config policy.</string>
+</resources>

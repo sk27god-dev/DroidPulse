@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-container": "#a26800", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#9bd854", "on-surface": "#171d16", "surface-dim": "#d5dcd1", "outline": "#727a67", "on-secondary-container": "#143e88", "secondary-fixed-dim": "#b0c6ff", "on-error-container": "#93000a", "on-secondary-fixed": "#001945", "on-tertiary-container": "#fffbff", "on-primary-container": "#f9ffea", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#2e4f00", "on-secondary-fixed-variant": "#1c438d", "surface-container-high": "#e3eadf", "on-primary-fixed": "#0f2000", "tertiary": "#815200", "surface-variant": "#dee5d9", "surface-container-highest": "#dee5d9", "surface": "#f5fcef", "on-tertiary-fixed": "#2a1800", "inverse-primary": "#9bd854", "tertiary-fixed": "#ffddb6", "primary": "#3d6700", "tertiary-fixed-dim": "#ffb95a", "background": "#f5fcef", "error-container": "#ffdad6", "surface-container-low": "#eff6ea", "secondary-fixed": "#d9e2ff", "outline-variant": "#c2c9b3", "primary-fixed": "#b6f56d", "on-surface-variant": "#424938", "on-error": "#ffffff", "on-primary": "#ffffff", "inverse-on-surface": "#ecf3e7", "on-background": "#171d16", "primary-container": "#4e8200", "inverse-surface": "#2b322a", "surface-tint": "#3f6900", "on-tertiary-fixed-variant": "#643f00", "surface-bright": "#f5fcef", "secondary": "#395ca7", "on-tertiary": "#ffffff", "secondary-container": "#8bacfd", "surface-container": "#e9f0e4" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "gutter": "1rem", "gutter-sm": "0.75rem", "gutter-lg": "1.25rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-md": "1rem", "margin": "1.25rem", "space-lg": "1.5rem" }, fontFamily: { "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-stat": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Bricolage Grotesque"], "headline-xl-mobile": ["Bricolage Grotesque"], "body-lg": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "34px", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "display-stat": ["48px", { "lineHeight": "52px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "46px", "fontWeight": "800" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f5fcef;color:#171d16;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,38,14,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="DroidGuard Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCGEsy4xO7G9n0vLnsufBceLKyOKdi-KMkSyDkNnM78qWalVntTN0e19XjrlX8r30X5SsqguzqN-QjcVHsvGPbOobUPnPTpuoG3R44Vh1DqWuSFPofG1tvsqNBx_Q1DJQuJx4H7P_iyoOq4qPiHeivwMM4820yN2-9sTjsiAN5bI5w-hE3CD1fhANAeTFllBdoWRFQ7ybvZqF5M5CcANt09DyLMarZ1Wm2GU-w730Ec"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Threat Details</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Options" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-colors"><span class="material-symbols-outlined text-[22px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_0_#2e4f00]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 bg-surface pb-safe"><div class="flex flex-col w-full pb-28">
+<!-- Interactive Header Bar with Search & Alerts -->
+<div class="px-margin-mobile pt-space-sm pb-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Security Alerts</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Review security alerts and virus history</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Search logs" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" id="search-toggle-btn">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="Alert filters" class="relative w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+</button>
+</div>
+</div>
+<!-- Collapsible Search Drawer -->
+<div class="hidden mt-space-xs" id="search-bar-wrap">
+<div class="w-full h-12 bg-surface-container rounded-full px-space-md flex items-center gap-space-sm shadow-inner">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-transparent border-0 outline-none w-full text-on-surface placeholder:text-outline font-body-md text-body-md" id="log-search-input" placeholder="Filter alerts, packages, or APKs..." type="text"/>
+<button class="w-6 h-6 rounded-full flex items-center justify-center text-outline hover:text-on-surface" id="clear-search-btn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-margin-mobile flex flex-col gap-space-lg">
+<!-- Active Protection Banner -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col gap-space-md relative overflow-hidden">
+<!-- Playful accent backdrop element -->
+<div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-primary-fixed/20 pointer-events-none"></div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">DroidGuard Protection</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                ACTIVE
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-snug">
+              Active Malware Status: <span class="text-primary font-bold">Clean</span>, last scanned 10m ago on Google Pixel 8 Pro.
+            </p>
+</div>
+</div>
+</div>
+<!-- Action Footer with button -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Real-time heuristics</span>
+</div>
+<button class="h-[46px] px-space-lg rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-[0_4px_0_#2e4f00] active:translate-y-[2px] active:shadow-[0_2px_0_#2e4f00] transition-all flex items-center gap-2" id="run-scan-btn">
+<span class="material-symbols-outlined text-[20px] transition-transform duration-700" id="scan-icon">radar</span>
+<span id="scan-btn-text">Run full scan</span>
+</button>
+</div>
+<!-- Scanning Progress Bar (Simulated micro-interaction) -->
+<div class="hidden flex-col gap-1.5 pt-2" id="scan-progress-box">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span id="scan-status-label">Analyzing system processes...</span>
+<span id="scan-percent">68%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300 w-2/3" id="scan-bar"></div>
+</div>
+</div>
+</div>
+<!-- Security & Malware Logs Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Security &amp; Malware Logs</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high font-label-md text-label-md text-on-surface" id="logs-count-badge">3</span>
+</div>
+<button class="flex items-center gap-0.5 text-primary hover:text-on-primary-fixed-variant active:scale-95 transition-transform font-label-md text-label-md" id="clear-history-btn">
+<span>Clear history</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<!-- Log Entries Container -->
+<div class="flex flex-col gap-space-sm" id="logs-list">
+<!-- Entry 1: Quick Malware Scan -->
+<div class="log-card bg-surface-container-lowest rounded-2xl p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col gap-space-xs transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[16px] leading-5 text-on-surface">Quick Malware Scan</h4>
+<span class="font-body-sm text-body-sm text-outline">Today, 11:42 AM</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Clean
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-12">
+            Clean, last scanned 10m ago · 1,420 packages verified · 0 threats found
+          </p>
+</div>
+<!-- Entry 2: Potentially Unwanted App Blocked -->
+<div class="log-card bg-surface-container-lowest rounded-2xl p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col gap-space-xs transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">security_update_warning</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[16px] leading-5 text-on-surface">Potentially Unwanted App Blocked</h4>
+<span class="font-body-sm text-body-sm text-outline">Nov 12, 04:15 PM</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              Quarantined
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-12">
+            Quarantined <code class="font-mono text-[12px] bg-surface-container px-1 py-0.5 rounded text-tertiary">flashlight_apk_v2.apk</code> on Nov 12 · Malicious SMS permission detected
+          </p>
+</div>
+<!-- Entry 3: Deep Virus Definition Update -->
+<div class="log-card bg-surface-container-lowest rounded-2xl p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col gap-space-xs transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">system_update</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[16px] leading-5 text-on-surface">Deep Virus Definition Update</h4>
+<span class="font-body-sm text-body-sm text-outline">Nov 11, 09:30 AM</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-container font-label-sm text-label-sm inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Updated
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-12">
+            Successfully updated to <span class="font-bold text-on-surface">v2026.11.13.2</span> · 48,200 new virus signatures loaded
+          </p>
+</div>
+</div>
+<!-- Empty State (Hidden initially) -->
+<div class="hidden flex-col items-center justify-center py-space-xl px-space-md bg-surface-container-lowest rounded-2xl text-center" id="logs-empty-state">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-space-sm">
+<span class="material-symbols-outlined text-[32px]">task_alt</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Logs Clean &amp; Cleared</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-xs">No pending security flags. DroidGuard is humming along peacefully!</p>
+</div>
+</div>
+<!-- Security Mascot Card / Visual Delight -->
+<div class="relative bg-surface-container-low rounded-lg p-space-md overflow-hidden flex items-center justify-between">
+<div class="flex flex-col max-w-[210px] z-10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Guardian Status</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5">You're completely guarded</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Autonomous background defense prevents zero-day phishing.</p>
+</div>
+<div class="w-20 h-20 rounded-full bg-primary-container/20 flex items-center justify-center relative shrink-0">
+<!-- Friendly Shield SVG Mascot styled from prompt reference -->
+<svg class="w-16 h-16 drop-shadow-md" viewbox="0 0 100 100">
+<path d="M50 8 C68 8 88 16 88 28 C88 56 64 84 50 94 C36 84 12 56 12 28 C12 16 32 8 50 8 Z" fill="#3d6700"></path>
+<path d="M50 16 C64 16 80 23 80 32 C80 54 60 76 50 85 C40 76 20 54 20 32 C20 23 36 16 50 16 Z" fill="#ffffff"></path>
+<!-- Mascot Face -->
+<circle cx="40" cy="42" fill="#3d6700" r="5"></circle>
+<circle cx="60" cy="42" fill="#3d6700" r="5"></circle>
+<path d="M42 56 Q50 63 58 56" fill="none" stroke="#3d6700" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+</div>
+<!-- Additional Security Modules Summary Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Active Protection Modules</h3>
+<span class="font-label-sm text-label-sm text-primary font-bold">3 of 3 Live</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Module 1: Real-time Shield -->
+<div class="flex items-center justify-between p-space-sm rounded-2xl bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">security</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Real-time Shield</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous process surveillance</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Enabled
+          </span>
+</div>
+<!-- Module 2: Wi-Fi Security Guard -->
+<div class="flex items-center justify-between p-space-sm rounded-2xl bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">wifi_tethering</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Wi-Fi Security Guard</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Encrypted · WPA3 verified</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-container font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Protected
+          </span>
+</div>
+<!-- Module 3: App Install Sentinel -->
+<div class="flex items-center justify-between p-space-sm rounded-2xl bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[22px]">install_mobile</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">App Install Sentinel</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Auto-scan enabled for APK files</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Auto-Scan
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom App Tab Bar -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-0 right-0 z-40 bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(26,38,14,0.06)] pb-safe">
+<div class="h-16 px-space-md flex items-center justify-around">
+<!-- Home Tab -->
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-primary transition-colors py-1">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="font-label-sm text-[11px] leading-tight font-medium">Home</span>
+</button>
+<!-- Status Tab (Active) -->
+<button class="flex flex-col items-center justify-center gap-0.5 text-primary py-1">
+<div class="w-10 h-7 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<span class="font-label-sm text-[11px] leading-tight font-bold">Status</span>
+</button>
+<!-- Memory Tab -->
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-primary transition-colors py-1">
+<span class="material-symbols-outlined text-[22px]">memory</span>
+<span class="font-label-sm text-[11px] leading-tight font-medium">Memory</span>
+</button>
+<!-- Network Tab -->
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-primary transition-colors py-1">
+<span class="material-symbols-outlined text-[22px]">wifi</span>
+<span class="font-label-sm text-[11px] leading-tight font-medium">Network</span>
+</button>
+<!-- Processes Tab -->
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-primary transition-colors py-1">
+<span class="material-symbols-outlined text-[22px]">terminal</span>
+<span class="font-label-sm text-[11px] leading-tight font-medium">Processes</span>
+</button>
+</div>
+</nav>
+</div>
+<script>
+  // Micro-interactions and Dynamic UX
+  const searchToggleBtn = document.getElementById('search-toggle-btn');
+  const searchBarWrap = document.getElementById('search-bar-wrap');
+  const logSearchInput = document.getElementById('log-search-input');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  const clearHistoryBtn = document.getElementById('clear-history-btn');
+  const logsList = document.getElementById('logs-list');
+  const emptyState = document.getElementById('logs-empty-state');
+  const logsCountBadge = document.getElementById('logs-count-badge');
+  const runScanBtn = document.getElementById('run-scan-btn');
+  const scanProgressBox = document.getElementById('scan-progress-box');
+  const scanBar = document.getElementById('scan-bar');
+  const scanPercent = document.getElementById('scan-percent');
+  const scanIcon = document.getElementById('scan-icon');
+  const scanBtnText = document.getElementById('scan-btn-text');
+
+  // Toggle Search
+  if (searchToggleBtn && searchBarWrap) {
+    searchToggleBtn.addEventListener('click', () => {
+      searchBarWrap.classList.toggle('hidden');
+      if (!searchBarWrap.classList.contains('hidden')) {
+        logSearchInput?.focus();
+      }
+    });
+  }
+
+  // Live filter logs
+  if (logSearchInput && logsList) {
+    logSearchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const cards = logsList.querySelectorAll('.log-card');
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(term)) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      if (logsCountBadge) {
+        logsCountBadge.textContent = visibleCount;
+      }
+    });
+  }
+
+  // Clear search input
+  if (clearSearchBtn && logSearchInput) {
+    clearSearchBtn.addEventListener('click', () => {
+      logSearchInput.value = '';
+      logSearchInput.dispatchEvent(new Event('input'));
+    });
+  }
+
+  // Clear History Action with transition
+  if (clearHistoryBtn && logsList && emptyState) {
+    clearHistoryBtn.addEventListener('click', () => {
+      logsList.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        logsList.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        if (logsCountBadge) logsCountBadge.textContent = '0';
+      }, 200);
+    });
+  }
+
+  // Simulated Full Scan Micro-Interaction
+  let isScanning = false;
+  if (runScanBtn && scanProgressBox) {
+    runScanBtn.addEventListener('click', () => {
+      if (isScanning) return;
+      isScanning = true;
+      scanProgressBox.classList.remove('hidden');
+      scanProgressBox.classList.add('flex');
+      scanIcon.classList.add('animate-spin');
+      scanBtnText.textContent = 'Scanning...';
+
+      let progress = 10;
+      scanBar.style.width = progress + '%';
+      scanPercent.textContent = progress + '%';
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 20) + 10;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          scanBar.style.width = '100%';
+          scanPercent.textContent = '100%';
+          setTimeout(() => {
+            scanProgressBox.classList.add('hidden');
+            scanProgressBox.classList.remove('flex');
+            scanIcon.classList.remove('animate-spin');
+            scanBtnText.textContent = 'Scan Complete!';
+            setTimeout(() => {
+              scanBtnText.textContent = 'Run full scan';
+              isScanning = false;
+            }, 2000);
+          }, 600);
+        } else {
+          scanBar.style.width = progress + '%';
+          scanPercent.textContent = progress + '%';
+        }
+      }, 250);
+    });
+  }
+</script></main></body></html>

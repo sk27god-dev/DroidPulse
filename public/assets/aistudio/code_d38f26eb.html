@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-container": "#a26800", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#9bd854", "on-surface": "#171d16", "surface-dim": "#d5dcd1", "outline": "#727a67", "on-secondary-container": "#143e88", "secondary-fixed-dim": "#b0c6ff", "on-error-container": "#93000a", "on-secondary-fixed": "#001945", "on-tertiary-container": "#fffbff", "on-primary-container": "#f9ffea", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#2e4f00", "on-secondary-fixed-variant": "#1c438d", "surface-container-high": "#e3eadf", "on-primary-fixed": "#0f2000", "tertiary": "#815200", "surface-variant": "#dee5d9", "surface-container-highest": "#dee5d9", "surface": "#f5fcef", "on-tertiary-fixed": "#2a1800", "inverse-primary": "#9bd854", "tertiary-fixed": "#ffddb6", "primary": "#3d6700", "tertiary-fixed-dim": "#ffb95a", "background": "#f5fcef", "error-container": "#ffdad6", "surface-container-low": "#eff6ea", "secondary-fixed": "#d9e2ff", "outline-variant": "#c2c9b3", "primary-fixed": "#b6f56d", "on-surface-variant": "#424938", "on-error": "#ffffff", "on-primary": "#ffffff", "inverse-on-surface": "#ecf3e7", "on-background": "#171d16", "primary-container": "#4e8200", "inverse-surface": "#2b322a", "surface-tint": "#3f6900", "on-tertiary-fixed-variant": "#643f00", "surface-bright": "#f5fcef", "secondary": "#395ca7", "on-tertiary": "#ffffff", "secondary-container": "#8bacfd", "surface-container": "#e9f0e4" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "gutter": "1rem", "gutter-sm": "0.75rem", "gutter-lg": "1.25rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-md": "1rem", "margin": "1.25rem", "space-lg": "1.5rem" }, fontFamily: { "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-stat": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Bricolage Grotesque"], "headline-xl-mobile": ["Bricolage Grotesque"], "body-lg": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "34px", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "display-stat": ["48px", { "lineHeight": "52px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "46px", "fontWeight": "800" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f5fcef;color:#171d16;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,38,14,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="DroidGuard Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCGEsy4xO7G9n0vLnsufBceLKyOKdi-KMkSyDkNnM78qWalVntTN0e19XjrlX8r30X5SsqguzqN-QjcVHsvGPbOobUPnPTpuoG3R44Vh1DqWuSFPofG1tvsqNBx_Q1DJQuJx4H7P_iyoOq4qPiHeivwMM4820yN2-9sTjsiAN5bI5w-hE3CD1fhANAeTFllBdoWRFQ7ybvZqF5M5CcANt09DyLMarZ1Wm2GU-w730Ec"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">DroidGuard</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Home</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Search" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors active:scale-95"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container relative transition-colors active:scale-95"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_0_#2e4f00] ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin-mobile gap-space-lg pb-10">
+<!-- Sub-Header Context Bar -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">Home</h1>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-bold">Google Pixel 8 Pro · Clean</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Quick Search" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-transform active:scale-95 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="System Alerts" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-transform active:scale-95 relative shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</button>
+</div>
+</div>
+<!-- 1. Banner: Security Status Optimal -->
+<section class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] relative overflow-hidden">
+<div class="flex items-start gap-space-md">
+<!-- Shield Mascot / Icon Badge -->
+<div class="relative shrink-0">
+<div class="w-13 h-13 w-12 h-12 rounded-2xl bg-surface-container-low flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[10px] font-bold shadow-sm">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+</div>
+<!-- Banner Text & Button -->
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Security Status Optimal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+          Clean, last scanned 10m ago across 128GB UFS 3.1 storage and 9-core Tensor G3 architecture.
+        </p>
+<div class="pt-2 flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>Real-time Shield On</span>
+</div>
+<button class="h-10 px-5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-[0_3px_0_#2e4f00] hover:bg-primary-container transition-all active:translate-y-[2px] active:shadow-[0_1px_0_#2e4f00]" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Scan Now</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Stat Tiles (2x2 Grid) -->
+<section class="grid grid-cols-2 gap-gutter-sm">
+<!-- Tile 1: CPU Load -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] relative">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CPU Load</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-display-stat text-[32px] leading-tight text-on-surface">22</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">%</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+</div>
+<!-- Trend Sparkline Graphic -->
+<div class="py-2">
+<svg class="w-full h-7 text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 20 Q 20 22 35 15 T 70 12 T 100 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M0 20 Q 20 22 35 15 T 70 12 T 100 8 L 100 28 L 0 28 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-primary font-bold inline-flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -4%
+          </span>
+<span class="text-on-surface-variant">vs 5m avg</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 22%"></div>
+</div>
+<span class="block mt-1 font-label-sm text-[10px] text-on-surface-variant/80 text-right">Max 100%</span>
+</div>
+</div>
+<!-- Tile 2: RAM Usage -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] relative">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">RAM Usage</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-display-stat text-[32px] leading-tight text-on-surface">8.4</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">GB</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+</div>
+</div>
+<!-- Trend Sparkline Graphic -->
+<div class="py-2">
+<svg class="w-full h-7 text-secondary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 16 Q 25 18 50 12 T 80 14 T 100 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M0 16 Q 25 18 50 12 T 80 14 T 100 9 L 100 28 L 0 28 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-tertiary-container font-bold inline-flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +0.6 GB
+          </span>
+<span class="text-on-surface-variant">Active</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 70%"></div>
+</div>
+<span class="block mt-1 font-label-sm text-[10px] text-on-surface-variant/80 text-right">of 12GB LPDDR5X</span>
+</div>
+</div>
+<!-- Tile 3: Storage Free -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] relative">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Storage Free</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-display-stat text-[32px] leading-tight text-on-surface">86</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">GB</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+</div>
+</div>
+<!-- Trend Sparkline Graphic -->
+<div class="py-2">
+<svg class="w-full h-7 text-tertiary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 10 Q 30 11 55 16 T 85 20 T 100 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M0 10 Q 30 11 55 16 T 85 20 T 100 22 L 100 28 L 0 28 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-on-surface-variant font-bold inline-flex items-center">
+<span class="material-symbols-outlined text-[14px]">remove</span> -2 GB
+          </span>
+<span class="text-primary font-bold">Ample</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 67%"></div>
+</div>
+<span class="block mt-1 font-label-sm text-[10px] text-on-surface-variant/80 text-right">of 128GB UFS 3.1</span>
+</div>
+</div>
+<!-- Tile 4: Data Today -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] relative">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Data Today</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-display-stat text-[32px] leading-tight text-on-surface">450</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">MB</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">swap_vert</span>
+</div>
+</div>
+<!-- Trend Sparkline Graphic -->
+<div class="py-2">
+<svg class="w-full h-7 text-primary-container" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 24 Q 25 15 50 18 T 75 10 T 100 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M0 24 Q 25 15 50 18 T 75 10 T 100 6 L 100 28 L 0 28 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1.5">
+<span class="text-tertiary-container font-bold inline-flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +120 MB
+          </span>
+<span class="text-on-surface-variant">vs y'day</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 45%"></div>
+</div>
+<span class="block mt-1 font-label-sm text-[10px] text-on-surface-variant/80 text-right">1 GB limit</span>
+</div>
+</div>
+</section>
+<!-- 3. Hardware & Protection Card Grid (6 Cards) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Diagnostics &amp; Modules</h2>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant">6 Monitored</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter-sm">
+<!-- Card 1: CPU Performance -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] gap-3">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">developer_board</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-bold">Normal</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block leading-snug">CPU Speed</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">9-core Tensor G3</p>
+<div class="flex items-baseline justify-between mt-2 pt-2 border-t-0 bg-surface-container-low/60 rounded-xl px-2.5 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">2.91 GHz peak</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">22%</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container-high active:translate-y-[1px] transition-all" type="button">
+          Tune
+        </button>
+</div>
+<!-- Card 2: Memory Status -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] gap-3">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">Optimal</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block leading-snug">Memory</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">12GB LPDDR5X</p>
+<div class="flex items-baseline justify-between mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">8.4 GB alloc</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">70%</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center shadow-[0_3px_0_#1c438d] hover:bg-secondary/90 active:translate-y-[2px] active:shadow-none transition-all" type="button">
+          Clean
+        </button>
+</div>
+<!-- Card 3: Storage Health -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] gap-3">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[22px]">sd_storage</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm font-bold">Healthy</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block leading-snug">Storage</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">128GB UFS 3.1</p>
+<div class="flex items-baseline justify-between mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">42 GB used</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">33%</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container-high active:translate-y-[1px] transition-all" type="button">
+          Manage
+        </button>
+</div>
+<!-- Card 4: Network State -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] gap-3">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">wifi</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-bold">Fast</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block leading-snug">Network</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">Wi-Fi 5GHz</p>
+<div class="flex items-baseline justify-between mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">866 Mbps</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">450M</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container-high active:translate-y-[1px] transition-all" type="button">
+          Test
+        </button>
+</div>
+<!-- Card 5: Malware Protection -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] gap-3">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-bold">Secure</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block leading-snug">Malware</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">Active guard</p>
+<div class="flex items-baseline justify-between mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Scanned 10m</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">0 bugs</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center shadow-[0_3px_0_#2e4f00] hover:bg-primary-container active:translate-y-[2px] active:shadow-none transition-all" type="button">
+          Scan
+        </button>
+</div>
+<!-- Card 6: Battery Status -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] gap-3">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-2xl bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">battery_charging_full</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm font-bold">Good</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block leading-snug">Battery</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 line-clamp-1">Adaptive Mode</p>
+<div class="flex items-baseline justify-between mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">14h left</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">82%</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-full bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container-high active:translate-y-[1px] transition-all" type="button">
+          Optimize
+        </button>
+</div>
+</div>
+</section>
+<!-- 4. Active Processes Feed List -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Active Processes</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold shadow-sm">98</span>
+</div>
+<a class="flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-primary-container active:scale-95 transition-transform" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</a>
+</div>
+<!-- Process List Container -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xs shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col">
+<!-- Row 1: TensorCore Daemon -->
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-[15px] text-on-surface font-bold truncate">TensorCore Daemon</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-[10px] font-bold">Running</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              System background service · PID 4120 · 2.1% CPU · 142 MB
+            </p>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-bold text-on-surface">18</span>
+</div>
+</div>
+<!-- Row 2: Pixel Camera Services -->
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-[15px] text-on-surface font-bold truncate">Pixel Camera Services</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-bold">Idle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Media capture pipeline · PID 3890 · 0.0% CPU · 88 MB
+            </p>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-bold text-on-surface">11</span>
+</div>
+</div>
+<!-- Row 3: SurfaceFlinger -->
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-[15px] text-on-surface font-bold truncate">SurfaceFlinger</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-[10px] font-bold">Running</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Display compositor · PID 512 · 4.8% CPU · 64 MB
+            </p>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-bold text-on-surface">8</span>
+</div>
+</div>
+<!-- Row 4: Google Play Services -->
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-[15px] text-on-surface font-bold truncate">Google Play Services</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-primary font-label-sm text-[10px] font-bold">Running</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Framework sync · PID 1042 · 1.2% CPU · 215 MB
+            </p>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-bold text-on-surface">27</span>
+</div>
+</div>
+<!-- Row 5: Android System WebView -->
+<div class="flex items-center justify-between p-3 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">web</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-[15px] text-on-surface font-bold truncate">Android System WebView</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-bold">Idle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Rendering engine · PID 2204 · 0.0% CPU · 95 MB
+            </p>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center font-label-md text-label-md font-bold text-on-surface">12</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Micro-interaction delight for Scan action
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (this.innerText.includes('Scan') || this.innerText.includes('Tune') || this.innerText.includes('Clean')) {
+        const originalText = this.innerHTML;
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Processing';
+        setTimeout(() => {
+          this.innerHTML = originalText;
+        }, 1200);
+      }
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(26,38,14,0.06)]" data-active-classes="text-primary font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] transition-transform active:scale-95 text-primary font-bold" data-path="home" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">home</span></div><span class="font-label-sm text-label-sm">Home</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="status" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">speed</span></div><span class="font-label-sm text-label-sm">Status</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="memory" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">memory</span></div><span class="font-label-sm text-label-sm">Memory</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="network" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">wifi</span></div><span class="font-label-sm text-label-sm">Network</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="processes" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">list_alt</span></div><span class="font-label-sm text-label-sm">Processes</span></a></div></nav></body></html>

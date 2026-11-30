@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-container": "#a26800", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#9bd854", "on-surface": "#171d16", "surface-dim": "#d5dcd1", "outline": "#727a67", "on-secondary-container": "#143e88", "secondary-fixed-dim": "#b0c6ff", "on-error-container": "#93000a", "on-secondary-fixed": "#001945", "on-tertiary-container": "#fffbff", "on-primary-container": "#f9ffea", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#2e4f00", "on-secondary-fixed-variant": "#1c438d", "surface-container-high": "#e3eadf", "on-primary-fixed": "#0f2000", "tertiary": "#815200", "surface-variant": "#dee5d9", "surface-container-highest": "#dee5d9", "surface": "#f5fcef", "on-tertiary-fixed": "#2a1800", "inverse-primary": "#9bd854", "tertiary-fixed": "#ffddb6", "primary": "#3d6700", "tertiary-fixed-dim": "#ffb95a", "background": "#f5fcef", "error-container": "#ffdad6", "surface-container-low": "#eff6ea", "secondary-fixed": "#d9e2ff", "outline-variant": "#c2c9b3", "primary-fixed": "#b6f56d", "on-surface-variant": "#424938", "on-error": "#ffffff", "on-primary": "#ffffff", "inverse-on-surface": "#ecf3e7", "on-background": "#171d16", "primary-container": "#4e8200", "inverse-surface": "#2b322a", "surface-tint": "#3f6900", "on-tertiary-fixed-variant": "#643f00", "surface-bright": "#f5fcef", "secondary": "#395ca7", "on-tertiary": "#ffffff", "secondary-container": "#8bacfd", "surface-container": "#e9f0e4" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "gutter": "1rem", "gutter-sm": "0.75rem", "gutter-lg": "1.25rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-md": "1rem", "margin": "1.25rem", "space-lg": "1.5rem" }, fontFamily: { "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-stat": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Bricolage Grotesque"], "headline-xl-mobile": ["Bricolage Grotesque"], "body-lg": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg": ["28px", { "lineHeight": "34px", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "display-stat": ["48px", { "lineHeight": "52px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "38px", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "46px", "fontWeight": "800" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "700" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f5fcef;color:#171d16;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,38,14,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="DroidGuard Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCGEsy4xO7G9n0vLnsufBceLKyOKdi-KMkSyDkNnM78qWalVntTN0e19XjrlX8r30X5SsqguzqN-QjcVHsvGPbOobUPnPTpuoG3R44Vh1DqWuSFPofG1tvsqNBx_Q1DJQuJx4H7P_iyoOq4qPiHeivwMM4820yN2-9sTjsiAN5bI5w-hE3CD1fhANAeTFllBdoWRFQ7ybvZqF5M5CcANt09DyLMarZ1Wm2GU-w730Ec"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">DroidGuard</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Network</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Search" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors active:scale-95"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container relative transition-colors active:scale-95"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_0_#2e4f00] ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin-mobile gap-space-md pb-space-lg">
+<!-- Header Section with Page Overview & Subtext -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tight leading-none">Network</h1>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">Wi-Fi Connected (5GHz)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Network scan" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+</button>
+<button aria-label="Network alert details" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform shadow-sm relative">
+<span class="material-symbols-outlined text-[20px]">shield_with_heart</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-fixed-dim ring-2 ring-surface"></span>
+</button>
+</div>
+</div>
+<!-- 1. Stat Tiles: 2 tiles side-by-side with sparklines -->
+<div class="grid grid-cols-2 gap-gutter-sm">
+<!-- Tile 1: Data Usage Today -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">data_usage</span>
+</div>
+<div class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+          +15%
+        </div>
+</div>
+<div class="mt-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Data Usage Today</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">450</span>
+<span class="font-label-md text-label-md text-on-surface-variant">MB</span>
+</div>
+</div>
+<!-- Trend Sparkline and Cap Tracker -->
+<div class="mt-space-sm">
+<div class="w-full h-8 mb-1.5 flex items-end">
+<svg class="w-full h-7 overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path class="text-primary" d="M0,22 Q20,25 35,16 T70,12 T100,5" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path class="text-primary/10" d="M0,22 Q20,25 35,16 T70,12 T100,5 L100,28 L0,28 Z" fill="currentColor"></path>
+</svg>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 22.5%;"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">22% of 2 GB limit</span>
+</div>
+</div>
+</div>
+<!-- Tile 2: Network State -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+          Connected
+        </span>
+</div>
+<div class="mt-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Network State</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">5GHz</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Wi-Fi</span>
+</div>
+</div>
+<!-- Signal Bars and Quality -->
+<div class="mt-space-sm flex flex-col justify-end">
+<div class="w-full h-8 flex items-end gap-1.5 px-1 mb-1.5">
+<div class="flex-1 bg-primary rounded-t-sm h-3"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-4"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-6"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-8"></div>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%;"></div>
+</div>
+<div class="flex justify-between items-center mt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Signal: 100% (Optimal)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Horizontal Data Breakdown Chart -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Data Usage by App</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Active packet inspection</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+        Today, Nov 14
+      </span>
+</div>
+<!-- Segmented Total Bar Visual -->
+<div class="w-full h-3 rounded-full bg-surface-container flex overflow-hidden mb-space-md gap-0.5">
+<div class="bg-primary h-full transition-all duration-500 rounded-l-full" style="width: 58%;"></div>
+<div class="bg-secondary h-full transition-all duration-500" style="width: 28%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-500 rounded-r-full" style="width: 14%;"></div>
+</div>
+<!-- App / Stream Categories List -->
+<div class="flex flex-col gap-space-md">
+<!-- Series 1: Streaming Media -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Streaming Media</span>
+</div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface">260 MB</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">(58%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-700" style="width: 58%;"></div>
+</div>
+</div>
+<!-- Series 2: Social & Chat -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Social &amp; Chat</span>
+</div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface">125 MB</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">(28%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-700" style="width: 28%;"></div>
+</div>
+</div>
+<!-- Series 3: System & Sync -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[16px]">cloud_sync</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">System &amp; Sync</span>
+</div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface">65 MB</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">(14%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full transition-all duration-700" style="width: 14%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Network Connection Details Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-[0_8px_24px_-4px_rgba(26,38,14,0.06)] flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">router</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Access Point</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block max-w-[200px]">Home_Pixel_Fiber_5G</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+        Secure
+      </span>
+</div>
+<!-- Parameter Grids -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-xs bg-surface-container-low p-space-sm rounded-DEFAULT">
+<div class="flex flex-col p-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">IP Address</span>
+<span class="font-label-md text-label-md text-on-surface tracking-tight">192.168.1.142</span>
+</div>
+<div class="flex flex-col p-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gateway</span>
+<span class="font-label-md text-label-md text-on-surface tracking-tight">192.168.1.1</span>
+</div>
+<div class="flex flex-col p-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Link Speed</span>
+<span class="font-label-md text-label-md text-on-surface">866 Mbps</span>
+</div>
+<div class="flex flex-col p-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Frequency</span>
+<span class="font-label-md text-label-md text-on-surface">5180 MHz (Ch 36)</span>
+</div>
+</div>
+<!-- Protocol & Encryption Note -->
+<div class="flex items-center justify-between px-1.5 pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface">WPA3-Personal</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Secure &amp; Encrypted</span>
+</div>
+</div>
+<!-- 4. Action Area: Run Speed Test pill & Data Saver toggle -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<!-- Playful Pill Button with tactile depth -->
+<button class="w-full h-[52px] rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_4px_0_#2e4f00] active:translate-y-[2px] active:shadow-[0_2px_0_#2e4f00] transition-all" id="speedTestBtn">
+<span class="material-symbols-outlined text-[20px]" id="speedIcon">speed</span>
+<span id="speedBtnText">Run Speed Test</span>
+</button>
+<!-- Data Saver Interactive Toggle Card -->
+<div class="flex items-center justify-between bg-surface-container-lowest px-space-md py-3.5 rounded-full shadow-[0_4px_12px_rgba(26,38,14,0.04)]">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">energy_savings_leaf</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface leading-tight">Data Saver Mode</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Throttle background sync</span>
+</div>
+</div>
+<!-- Squishy Toggle switch -->
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input class="sr-only peer" id="dataSaverToggle" type="checkbox"/>
+<div class="w-12 h-7 bg-surface-container-high peer-checked:bg-primary rounded-full transition-colors relative after:content-[''] after:absolute after:top-1 after:left-1 after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all after:shadow-sm peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for Speed Test button
+  const speedBtn = document.getElementById('speedTestBtn');
+  const speedText = document.getElementById('speedBtnText');
+  const speedIcon = document.getElementById('speedIcon');
+
+  let testing = false;
+  if (speedBtn) {
+    speedBtn.addEventListener('click', () => {
+      if (testing) return;
+      testing = true;
+      speedText.textContent = 'Measuring Ping & Jitter...';
+      speedIcon.classList.add('animate-spin');
+
+      setTimeout(() => {
+        speedText.textContent = 'Testing Download (866 Mbps)...';
+      }, 1200);
+
+      setTimeout(() => {
+        speedText.textContent = 'Optimal! 12ms • 842 Mbps';
+        speedIcon.classList.remove('animate-spin');
+        speedIcon.textContent = 'check_circle';
+        
+        setTimeout(() => {
+          speedText.textContent = 'Run Speed Test';
+          speedIcon.textContent = 'speed';
+          testing = false;
+        }, 2800);
+      }, 2600);
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(26,38,14,0.06)]" data-active-classes="text-primary font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="home" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">home</span></div><span class="font-label-sm text-label-sm">Home</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="status" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">speed</span></div><span class="font-label-sm text-label-sm">Status</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="memory" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">memory</span></div><span class="font-label-sm text-label-sm">Memory</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] transition-transform active:scale-95 text-primary font-bold" data-path="network" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">wifi</span></div><span class="font-label-sm text-label-sm">Network</span></a><a class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-h-[44px] text-on-surface-variant hover:text-on-surface transition-transform active:scale-95" data-path="processes" href="#"><div class="flex items-center justify-center w-10 h-7 rounded-full transition-colors"><span class="material-symbols-outlined text-[22px]">list_alt</span></div><span class="font-label-sm text-label-sm">Processes</span></a></div></nav></body></html>

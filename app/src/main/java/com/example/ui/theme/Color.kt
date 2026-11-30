@@ -1,0 +1,87 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Botanical Sage Light Palette
+val SageCanvas = Color(0xFFF5FCEF)
+val SageSurfaceLowest = Color(0xFFFFFFFF)
+val SageSurfaceLow = Color(0xFFEFF6EA)
+val SageSurface = Color(0xFFE9F0E4)
+val SageSurfaceHigh = Color(0xFFE3EADF)
+val SageSurfaceHighest = Color(0xFFDEE5D9)
+val SageSurfaceDim = Color(0xFFD5DCD1)
+
+val SagePrimary = Color(0xFF3D6700)
+val SageOnPrimary = Color(0xFFFFFFFF)
+val SagePrimaryContainer = Color(0xFF4E8200)
+val SageOnPrimaryContainer = Color(0xFFF9FFEA)
+val SagePrimaryFixed = Color(0xFFB6F56D)
+val SagePrimaryFixedDim = Color(0xFF9BD854)
+val SageOnPrimaryFixed = Color(0xFF0F2000)
+val SagePrimaryShadowLip = Color(0xFF2E4F00)
+
+val SageSecondary = Color(0xFF395CA7)
+val SageOnSecondary = Color(0xFFFFFFFF)
+val SageSecondaryContainer = Color(0xFF8BACFD)
+val SageOnSecondaryContainer = Color(0xFF143E88)
+val SageSecondaryFixed = Color(0xFFD9E2FF)
+val SageSecondaryFixedDim = Color(0xFFB0C6FF)
+val SageOnSecondaryFixed = Color(0xFF001945)
+val SageSecondaryShadowLip = Color(0xFF1C438D)
+
+val SageTertiary = Color(0xFF815200)
+val SageOnTertiary = Color(0xFFFFFFFF)
+val SageTertiaryContainer = Color(0xFFA26800)
+val SageOnTertiaryContainer = Color(0xFFFFF8F3)
+val SageTertiaryFixed = Color(0xFFFFDDB6)
+val SageTertiaryFixedDim = Color(0xFFFFB95A)
+val SageOnTertiaryFixed = Color(0xFF2A1800)
+val SageTertiaryShadowLip = Color(0xFF643F00)
+
+val SageError = Color(0xFFBA1A1A)
+val SageOnError = Color(0xFFFFFFFF)
+val SageErrorContainer = Color(0xFFFFDAD6)
+val SageOnErrorContainer = Color(0xFF93000A)
+val SageErrorShadowLip = Color(0xFF93000A)
+
+val SageOnSurface = Color(0xFF171D16)
+val SageOnSurfaceVariant = Color(0xFF424938)
+val SageOutline = Color(0xFF727A67)
+val SageOutlineVariant = Color(0xFFC2C9B3)
+val SageSoftBorder = Color(0xFFDDE5D5)
+
+// Botanical Forest Dark Palette (toggleable)
+val ForestCanvas = Color(0xFF0F150E)
+val ForestSurfaceLowest = Color(0xFF161E14)
+val ForestSurfaceLow = Color(0xFF1C261A)
+val ForestSurface = Color(0xFF222E20)
+val ForestSurfaceHigh = Color(0xFF293726)
+val ForestSurfaceHighest = Color(0xFF32422F)
+
+val ForestPrimary = Color(0xFF9BD854)
+val ForestOnPrimary = Color(0xFF182F00)
+val ForestPrimaryContainer = Color(0xFF2E4F00)
+val ForestOnPrimaryContainer = Color(0xFFB6F56D)
+val ForestPrimaryShadowLip = Color(0xFF1D3400)
+
+val ForestSecondary = Color(0xFFB0C6FF)
+val ForestOnSecondary = Color(0xFF0A2E6E)
+val ForestSecondaryContainer = Color(0xFF1C438D)
+val ForestOnSecondaryContainer = Color(0xFFD9E2FF)
+val ForestSecondaryShadowLip = Color(0xFF0E295C)
+
+val ForestTertiary = Color(0xFFFFB95A)
+val ForestOnTertiary = Color(0xFF452B00)
+val ForestTertiaryContainer = Color(0xFF643F00)
+val ForestOnTertiaryContainer = Color(0xFFFFDDB6)
+
+val ForestError = Color(0xFFFFB4AB)
+val ForestOnError = Color(0xFF690005)
+val ForestErrorContainer = Color(0xFF93000A)
+val ForestOnErrorContainer = Color(0xFFFFDAD6)
+val ForestErrorShadowLip = Color(0xFF5C0004)
+
+val ForestOnSurface = Color(0xFFE3EBE0)
+val ForestOnSurfaceVariant = Color(0xFFC2CCB9)
+val ForestOutline = Color(0xFF8C9683)
+val ForestOutlineVariant = Color(0xFF3E4A3A)

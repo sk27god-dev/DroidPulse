@@ -1,0 +1,275 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Core Security Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidHealthStatus(status) {
+      return status is string && status in ['OPTIMAL', 'WARM', 'ELEVATED', 'CRITICAL'];
+    }
+
+    function isValidLogStatus(status) {
+      return status is string && status in ['CLEAN', 'CRITICAL', 'WARNING', 'UPDATED', 'INFO'];
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+             (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 254)) &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSyncedPreferences(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.darkThemeEnabled is bool &&
+             data.dynamicColorEnabled is bool &&
+             data.backgroundMonitorEnabled is bool &&
+             data.dataSaverEnabled is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMonitoredDevice(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 120 &&
+             data.manufacturer is string && data.manufacturer.size() >= 1 && data.manufacturer.size() <= 80 &&
+             data.androidVersion is string && data.androidVersion.size() >= 1 && data.androidVersion.size() <= 40 &&
+             data.sdkInt is int && data.sdkInt >= 21 && data.sdkInt <= 99 &&
+             data.totalRamMb is int && data.totalRamMb >= 0 && data.totalRamMb <= 1048576 &&
+             data.totalStorageGb is int && data.totalStorageGb >= 0 && data.totalStorageGb <= 65536 &&
+             isValidHealthStatus(data.lastHealthStatus) &&
+             data.lastCpuPercent is number && data.lastCpuPercent >= 0 && data.lastCpuPercent <= 100 &&
+             data.lastRamPercent is number && data.lastRamPercent >= 0 && data.lastRamPercent <= 100 &&
+             (!('lastBatteryTempC' in data) || data.lastBatteryTempC == null || (data.lastBatteryTempC is number && data.lastBatteryTempC >= -30 && data.lastBatteryTempC <= 120)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCloudPermissionAudit(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.deviceId is string && isValidId(data.deviceId) &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 120 &&
+             data.totalInstalledApps is int && data.totalInstalledApps >= 0 && data.totalInstalledApps <= 10000 &&
+             data.appsWithDangerousCount is int && data.appsWithDangerousCount >= 0 && data.appsWithDangerousCount <= 10000 &&
+             data.totalGrantedDangerous is int && data.totalGrantedDangerous >= 0 && data.totalGrantedDangerous <= 100000 &&
+             data.criticalCount is int && data.criticalCount >= 0 && data.criticalCount <= 10000 &&
+             data.highCount is int && data.highCount >= 0 && data.highCount <= 10000 &&
+             data.moderateCount is int && data.moderateCount >= 0 && data.moderateCount <= 10000 &&
+             data.lowCount is int && data.lowCount >= 0 && data.lowCount <= 10000 &&
+             data.topFlaggedApps is list && data.topFlaggedApps.size() <= 10 &&
+             (data.topFlaggedApps.size() == 0 || (data.topFlaggedApps[0] is string && data.topFlaggedApps[0].size() <= 160)) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCloudSecurityLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.deviceId is string && isValidId(data.deviceId) &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 120 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 600 &&
+             isValidLogStatus(data.statusBadge) &&
+             (!('packageTag' in data) || data.packageTag == null || (data.packageTag is string && data.packageTag.size() <= 180)) &&
+             data.threatsFound is int && data.threatsFound >= 0 && data.threatsFound <= 10000 &&
+             data.packagesScanned is int && data.packagesScanned >= 0 && data.packagesScanned <= 10000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidCloudTelemetrySnapshot(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.deviceId is string && isValidId(data.deviceId) &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 120 &&
+             data.cpuPercent is number && data.cpuPercent >= 0 && data.cpuPercent <= 100 &&
+             data.ramUsedPercent is number && data.ramUsedPercent >= 0 && data.ramUsedPercent <= 100 &&
+             data.storageUsedPercent is number && data.storageUsedPercent >= 0 && data.storageUsedPercent <= 100 &&
+             data.batteryLevel is int && data.batteryLevel >= 0 && data.batteryLevel <= 100 &&
+             (!('batteryTempC' in data) || data.batteryTempC == null || (data.batteryTempC is number && data.batteryTempC >= -30 && data.batteryTempC <= 120)) &&
+             isValidHealthStatus(data.healthStatus) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      // PII-isolated owner-only user profile (no blanket list across users)
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Synced Preferences subcollection (doc ID: settings)
+      match /preferences/{prefId} {
+        allow get: if isOwner(userId) && isValidId(prefId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(prefId) &&
+                         incoming().keys().hasAll(['userId', 'darkThemeEnabled', 'dynamicColorEnabled', 'backgroundMonitorEnabled', 'dataSaverEnabled', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'darkThemeEnabled', 'dynamicColorEnabled', 'backgroundMonitorEnabled', 'dataSaverEnabled', 'createdAt', 'updatedAt']) &&
+                         isValidSyncedPreferences(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(prefId) &&
+                         isValidSyncedPreferences(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'darkThemeEnabled',
+                           'dynamicColorEnabled',
+                           'backgroundMonitorEnabled',
+                           'dataSaverEnabled',
+                           'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(prefId);
+      }
+
+      // Monitored Devices subcollection
+      match /devices/{deviceId} {
+        allow get: if isOwner(userId) && isValidId(deviceId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(deviceId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'deviceName', 'manufacturer', 'androidVersion',
+                           'sdkInt', 'totalRamMb', 'totalStorageGb', 'lastHealthStatus',
+                           'lastCpuPercent', 'lastRamPercent', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'deviceName', 'manufacturer', 'androidVersion',
+                           'sdkInt', 'totalRamMb', 'totalStorageGb', 'lastHealthStatus',
+                           'lastCpuPercent', 'lastRamPercent', 'lastBatteryTempC',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidMonitoredDevice(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(deviceId) &&
+                         isValidMonitoredDevice(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'deviceName', 'manufacturer', 'androidVersion', 'sdkInt',
+                           'totalRamMb', 'totalStorageGb', 'lastHealthStatus',
+                           'lastCpuPercent', 'lastRamPercent', 'lastBatteryTempC',
+                           'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(deviceId);
+      }
+
+      // Permission Audits subcollection (append-only snapshots, deletable by owner)
+      match /permissionAudits/{auditId} {
+        allow get: if isOwner(userId) && isValidId(auditId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(auditId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'deviceId', 'deviceName', 'totalInstalledApps',
+                           'appsWithDangerousCount', 'totalGrantedDangerous',
+                           'criticalCount', 'highCount', 'moderateCount', 'lowCount',
+                           'topFlaggedApps', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'deviceId', 'deviceName', 'totalInstalledApps',
+                           'appsWithDangerousCount', 'totalGrantedDangerous',
+                           'criticalCount', 'highCount', 'moderateCount', 'lowCount',
+                           'topFlaggedApps', 'createdAt'
+                         ]) &&
+                         isValidCloudPermissionAudit(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(auditId);
+      }
+
+      // Security Logs subcollection (append-only audit trail, deletable by owner)
+      match /securityLogs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(logId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'deviceId', 'deviceName', 'title', 'detail',
+                           'statusBadge', 'threatsFound', 'packagesScanned', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'deviceId', 'deviceName', 'title', 'detail',
+                           'statusBadge', 'packageTag', 'threatsFound', 'packagesScanned',
+                           'createdAt'
+                         ]) &&
+                         isValidCloudSecurityLog(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+
+      // Telemetry Snapshots subcollection (append-only samples, deletable by owner)
+      match /telemetrySnapshots/{snapshotId} {
+        allow get: if isOwner(userId) && isValidId(snapshotId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(snapshotId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'deviceId', 'deviceName', 'cpuPercent',
+                           'ramUsedPercent', 'storageUsedPercent', 'batteryLevel',
+                           'healthStatus', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'deviceId', 'deviceName', 'cpuPercent',
+                           'ramUsedPercent', 'storageUsedPercent', 'batteryLevel',
+                           'batteryTempC', 'healthStatus', 'createdAt'
+                         ]) &&
+                         isValidCloudTelemetrySnapshot(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(snapshotId);
+      }
+    }
+  }
+}
